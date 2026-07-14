@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="满帮询价超区接口压测" enabled="true">
+      <stringProp name="TestPlan.comments"></stringProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="TestPlan.user_define_classpath"></stringProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="满帮询价压测线程组" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp name="LoopController.continue_forever">true</boolProp>
+          <intProp name="LoopController.loops">-1</intProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">5</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">0</stringProp>
+        <boolProp name="ThreadGroup.scheduler">true</boolProp>
+        <stringProp name="ThreadGroup.duration">300</stringProp>
+        <stringProp name="ThreadGroup.delay">0</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+      </ThreadGroup>
+      <hashTree>
+        <CSVDataSet guiclass="CSVDataSetGui" testclass="CSVDataSet" testname="上海地址CSV" enabled="true">
+          <stringProp name="filename">../data/shanghai_addresses.csv</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="variableNames">sh_province,sh_city,sh_county,sh_address,sh_longitude,sh_latitude</stringProp>
+          <stringProp name="ignoreFirstLine">true</stringProp>
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="quotedData">false</stringProp>
+          <stringProp name="recycle">true</stringProp>
+          <stringProp name="stopThread">false</stringProp>
+          <stringProp name="shareMode">all</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <CSVDataSet guiclass="CSVDataSetGui" testclass="CSVDataSet" testname="杭州地址CSV" enabled="true">
+          <stringProp name="filename">../data/hangzhou_addresses.csv</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="variableNames">hz_province,hz_city,hz_county,hz_address,hz_longitude,hz_latitude</stringProp>
+          <stringProp name="ignoreFirstLine">true</stringProp>
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="quotedData">false</stringProp>
+          <stringProp name="recycle">true</stringProp>
+          <stringProp name="stopThread">false</stringProp>
+          <stringProp name="shareMode">all</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <CSVDataSet guiclass="CSVDataSetGui" testclass="CSVDataSet" testname="合肥地址CSV" enabled="true">
+          <stringProp name="filename">../data/hefei_addresses.csv</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="variableNames">hf_province,hf_city,hf_county,hf_address,hf_longitude,hf_latitude</stringProp>
+          <stringProp name="ignoreFirstLine">true</stringProp>
+          <stringProp name="delimiter">,</stringProp>
+          <stringProp name="quotedData">false</stringProp>
+          <stringProp name="recycle">true</stringProp>
+          <stringProp name="stopThread">false</stringProp>
+          <stringProp name="shareMode">all</stringProp>
+        </CSVDataSet>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="满帮询价超区接口" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="0" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{
+  "signature": "test",
+  "timestamp": ${__time(,)},
+  "fullTrackPriceList": [
+    {
+      "uniqueId": "REQ_001",
+      "sendAddressInfo": {
+        "province": "${sh_province}",
+        "city": "${sh_city}",
+        "county": "${sh_county}",
+        "address": "${sh_address}",
+        "longitude": "${sh_longitude}",
+        "latitude": "${sh_latitude}"
+      },
+      "dispatchAddressInfo": {
+        "province": "${hz_province}",
+        "city": "${hz_city}",
+        "county": "${hz_county}",
+        "address": "${hz_address}",
+        "longitude": "${hz_longitude}",
+        "latitude": "${hz_latitude}"
+      },
+      "insuredAmount": 10000,
+      "productType": "PRODUCT_JHD",
+      "temperatureRange": "FREEZE",
+      "serviceType": "DELIVERY",
+      "calcWeight": 666,
+      "deliveryService": "DELIVERY",
+      "receiptType": 1
+    },
+    {
+      "uniqueId": "REQ_002",
+      "sendAddressInfo": {
+        "province": "${hz_province}",
+        "city": "${hz_city}",
+        "county": "${hz_county}",
+        "address": "${hz_address}",
+        "longitude": "${hz_longitude}",
+        "latitude": "${hz_latitude}"
+      },
+      "dispatchAddressInfo": {
+        "province": "${hf_province}",
+        "city": "${hf_city}",
+        "county": "${hf_county}",
+        "address": "${hf_address}",
+        "longitude": "${hf_longitude}",
+        "latitude": "${hf_latitude}"
+      },
+      "insuredAmount": 10000,
+      "productType": "PRODUCT_JHD",
+      "temperatureRange": "FREEZE",
+      "serviceType": "DELIVERY",
+      "calcWeight": 666,
+      "deliveryService": "DELIVERY",
+      "receiptType": 1
+    }
+  ]
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+                <boolProp name="HTTPArgument.use_equals">true</boolProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">gateway-ll.test.ztoeco.com</stringProp>
+          <stringProp name="HTTPSampler.port">80</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">/integration/api/ft/price/query</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout">30000</stringProp>
+          <stringProp name="HTTPSampler.response_timeout">60000</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json;charset=utf-8</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <ResponseAssertion guiclass="ResponseAssertionGui" testclass="ResponseAssertion" testname="Response Assertion" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="-1">&quot;code&quot;:&quot;200&quot;</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.custom_message"></stringProp>
+            <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <stringProp name="Assertion.assertion_type">contains</stringProp>
+            <boolProp name="Assertion.negate">false</boolProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

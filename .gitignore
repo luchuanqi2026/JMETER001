@@ -1,0 +1,6 @@
+tools/
+*.log
+report/
+results.jtl
+*.class
+*.jmx~
